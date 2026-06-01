@@ -275,7 +275,105 @@ Executa todos os testes **direto no terminal**, sem abrir uma janela de navegado
 
 ---
 
-## 📚 Links Úteis
+## � Principais Comandos do Cypress
+
+Aqui está um guia de referência rápida com os comandos que você vai usar com mais frequência no dia a dia. Guarde essa seção como favorito!
+
+---
+
+### Navegação
+
+| Comando | O que faz | Exemplo |
+|---|---|---|
+| `cy.visit(url)` | Acessa uma página. Se tiver `baseUrl` configurada, basta passar o caminho. | `cy.visit('/login')` |
+| `cy.go('back')` | Volta para a página anterior (como clicar no botão "Voltar" do navegador). | `cy.go('back')` |
+| `cy.reload()` | Recarrega a página atual. | `cy.reload()` |
+
+---
+
+### Buscando Elementos na Página
+
+Antes de interagir com qualquer elemento (botão, campo, link...), o Cypress precisa encontrá-lo. Para isso, usamos os comandos abaixo:
+
+| Comando | O que faz | Exemplo |
+|---|---|---|
+| `cy.get(seletor)` | Busca elementos pelo seletor CSS. É o comando mais usado. | `cy.get('[data-testid="email"]')` |
+| `cy.contains(texto)` | Busca o primeiro elemento que contenha o texto especificado. | `cy.contains('Entrar')` |
+| `cy.find(seletor)` | Busca um elemento *dentro* de outro já encontrado. | `cy.get('form').find('button')` |
+
+> **Dica de ouro:** Prefira sempre selecionar elementos pelo atributo `data-testid`. Seletores baseados em classes CSS ou textos podem quebrar se o layout mudar. `data-testid` é criado especificamente para testes, então é muito mais estável.
+
+---
+
+### Interagindo com Elementos
+
+Depois de encontrar o elemento, você pode realizar ações nele:
+
+| Comando | O que faz | Exemplo |
+|---|---|---|
+| `.type(texto)` | Digita um texto em um campo de input. | `cy.get('#nome').type('Maria')` |
+| `.click()` | Clica em um elemento (botão, link, checkbox...). | `cy.get('button').click()` |
+| `.clear()` | Limpa o conteúdo de um campo de texto. | `cy.get('#nome').clear()` |
+| `.select(valor)` | Seleciona uma opção em um `<select>` (dropdown). | `cy.get('select').select('SP')` |
+| `.check()` | Marca um checkbox ou radio button. | `cy.get('#termos').check()` |
+| `.uncheck()` | Desmarca um checkbox. | `cy.get('#termos').uncheck()` |
+| `.dblclick()` | Realiza um duplo clique em um elemento. | `cy.get('.item').dblclick()` |
+| `.scrollIntoView()` | Rola a página até o elemento ficar visível. | `cy.get('#rodape').scrollIntoView()` |
+
+---
+
+### Fazendo Verificações (Assertions)
+
+As verificações são o coração de qualquer teste — é aqui que você diz ao Cypress o que **deve ser verdade** na tela. Usamos `.should()` para isso:
+
+| Comando | O que verifica | Exemplo |
+|---|---|---|
+| `.should('be.visible')` | O elemento está visível na tela. | `cy.get('.menu').should('be.visible')` |
+| `.should('not.exist')` | O elemento **não existe** no DOM. | `cy.get('.erro').should('not.exist')` |
+| `.should('have.text', '...')` | O elemento tem exatamente o texto informado. | `cy.get('h1').should('have.text', 'Bem Vindo')` |
+| `.should('contain', '...')` | O elemento contém o texto (não precisa ser exato). | `cy.get('.alerta').should('contain', 'sucesso')` |
+| `.should('have.value', '...')` | Um campo de input tem o valor informado. | `cy.get('#email').should('have.value', 'ana@qa.com')` |
+| `.should('be.disabled')` | O elemento está desabilitado. | `cy.get('button').should('be.disabled')` |
+| `.should('have.class', '...')` | O elemento possui uma determinada classe CSS. | `cy.get('.btn').should('have.class', 'ativo')` |
+| `cy.url().should('include', '...')` | A URL atual contém o trecho informado. | `cy.url().should('include', '/home')` |
+
+---
+
+### Estruturando os Testes (Hooks)
+
+Hooks são funções especiais que rodam em momentos específicos, antes ou depois dos testes. Eles evitam repetição de código.
+
+```js
+describe("Meu Grupo de Testes", () => {
+
+  before(() => {
+    // Roda UMA VEZ antes de todos os testes do grupo.
+    // Útil para preparar dados ou fazer login inicial.
+  });
+
+  beforeEach(() => {
+    // Roda ANTES DE CADA teste.
+    // Muito usado para visitar a página ou resetar o estado.
+    cy.visit('/');
+  });
+
+  afterEach(() => {
+    // Roda DEPOIS DE CADA teste.
+    // Útil para limpar dados criados durante o teste.
+  });
+
+  after(() => {
+    // Roda UMA VEZ depois de todos os testes do grupo.
+    // Útil para limpezas finais.
+  });
+
+  it('meu teste aqui', () => { /* ... */ });
+});
+```
+
+---
+
+## �📚 Links Úteis
 
 | Recurso                                  | Link                                                        |
 | ---------------------------------------- | ----------------------------------------------------------- |
